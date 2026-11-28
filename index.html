@@ -86,7 +86,7 @@
     </section>
 
     <section class="circuit-card sensor-card" id="ldr-circuit" aria-labelledby="ldr-title">
-      <div class="card-topline"><div class="card-number">02</div><div class="card-heading"><div class="card-kicker">LIGHT SENSOR · LDR + TRANSISTOR</div><h2 id="ldr-title">A switch that wakes in the dark</h2><p>The LDR and resistor divide the voltage. Darkness raises the LDR's resistance, nudging the transistor on.</p></div><div id="sensorBadge" class="status-pill sensor-status"><span class="status-indicator"></span><span id="sensorStatus">LED ON · TRIGGERED</span></div></div>
+      <div class="card-topline"><div class="card-number">02</div><div class="card-heading"><div class="card-kicker">LIGHT SENSOR · LDR + TRANSISTOR</div><h2 id="ldr-title">A switch that wakes in the dark</h2><p>The adjustable resistor and LDR form a divider; its midpoint drives the NPN base. Its P/Q rails connect to the supply above.</p></div><div id="sensorBadge" class="status-pill sensor-status"><span class="status-indicator"></span><span id="sensorStatus">LED ON · TRIGGERED</span></div></div>
       <div class="sensor-controls">
         <div class="light-heading"><div><span class="control-label">AMBIENT LIGHT</span><strong id="lightMode">Dark</strong></div><span class="light-readout"><span id="lightPercent">18</span><small>%</small></span></div>
         <div class="slider-row"><span class="sun-icon moon">☾</span><input id="lightSlider" type="range" min="0" max="100" value="18" aria-label="Ambient light level"/><span class="sun-icon">☼</span></div>
@@ -96,14 +96,14 @@
         <div class="slider-caption threshold-caption"><span>TRIGGERS IN BRIGHTER LIGHT</span><span>NEEDS MORE DARKNESS</span></div>
       </div>
       <div class="diagram-wrap ldr-diagram" id="ldrScene" data-mode="dark" data-led="on">
-        <div class="diagram-label left-label">LOW-VOLTAGE DC <span>9 V</span></div><div class="diagram-label right-label">OUTPUT <span id="outputState">LED ON</span></div>
+        <div class="diagram-label left-label">INPUT <span>P/Q</span></div><div class="diagram-label right-label">OUTPUT <span id="outputState">LED ON</span></div>
         <div class="scene-glow"></div>
         <svg class="circuit-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="ldr-svg-title ldr-svg-desc">
           <title id="ldr-svg-title">Dark-activated LDR transistor switch</title><desc id="ldr-svg-desc">An adjustable resistor and a photoresistor form a voltage divider feeding the base of an NPN transistor. In darkness the LDR resistance is high, base voltage rises, and the transistor switches on an LED.</desc>
-          <defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#57d9e8"/></marker><marker id="electronArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ffc66e"/></marker></defs>
+          <defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#57d9e8"/></marker><marker id="electronArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ffc66e"/></marker></defs>
           <!-- supply / rails -->
-          <path class="wire" d="M155 88H845 M155 312H845 M155 88V180 M155 198V272 M845 88V105"/><path class="battery-plate" d="M142 180H168 M149 198H161"/><text class="svg-label output-label" x="174" y="184">+</text><text class="svg-label output-label" x="166" y="203">−</text>
-          <circle class="terminal" cx="155" cy="88" r="4"/><circle class="terminal" cx="155" cy="312" r="4"/><text class="svg-label rail-label" x="131" y="94">+</text><text class="svg-label rail-label" x="131" y="319">−</text>
+          <path class="wire" d="M155 88H845 M155 312H845 M845 88V159"/>
+          <circle class="terminal" cx="155" cy="88" r="4"/><circle class="terminal" cx="155" cy="312" r="4"/><text class="svg-label rail-label" x="131" y="94">P (+)</text><text class="svg-label rail-label" x="131" y="319">Q (−)</text>
           <!-- divider resistor -->
           <path class="wire" d="M390 88V119 M390 181V211 M390 211H520"/><path class="resistor" d="M390 119 377 127 403 139 377 151 403 163 377 175 390 181"/><path class="variable-arrow" d="M355 174 379 150 M373 150 379 150 377 156"/><text id="r1SvgLabel" class="svg-label" x="430" y="152">R1 · 47 kΩ</text><text class="svg-sub" x="430" y="171">adjustable resistor</text>
           <!-- LDR -->
@@ -113,24 +113,24 @@
           <path class="transistor-line" d="M635 256 648 263 644 247"/>
           <path class="wire" d="M648 263V312"/><text class="svg-label" x="627" y="292" text-anchor="middle">NPN</text><text class="svg-sub" x="627" y="309" text-anchor="middle">transistor switch</text><text class="pin-label" x="574" y="202">B</text><text class="pin-label" x="658" y="164">C</text><text class="pin-label" x="658" y="277">E</text>
           <!-- LED + resistor in collector path -->
-          <path class="wire" d="M845 105V113 M845 153V159 M845 191V196H648V165"/><path class="resistor" d="M845 113 833 120 857 129 833 138 857 147 845 153"/><text class="svg-label" x="874" y="138">R2 · 1 kΩ</text>
+          <path class="wire" d="M845 88V159 M845 191V196H648V165"/>
           <path class="led-triangle" d="M829 159H861L845 184Z"/><path class="led-bar" d="M828 190H862"/><path class="wire" d="M845 184V190 M845 190V191"/>
           <path class="light-ray" d="M864 163 880 151 M866 175 885 174"/><path class="light-ray" d="M860 155 870 140"/>
           <text class="svg-label" x="899" y="181">LED</text><text class="svg-sub" x="899" y="200">indicator</text>
           <!-- animated direction paths -->
-          <path class="flow-path voltage-flow sensor-flow divider-flow" marker-end="url(#flowArrow)" d="M155 88H390V119V181V211V229V278V312H155V228 M155 172V88"/>
-          <path class="flow-path voltage-flow sensor-flow switched-flow" marker-end="url(#flowArrow)" d="M845 88V105V113V153V159V191V196H648V165 M648 165V263V312H155V228 M155 172V88"/>
-          <path class="flow-path voltage-flow sensor-flow switched-flow" marker-end="url(#flowArrow)" d="M390 211H520H566H604V214 M648 263V312H155V228 M155 172V88"/>
-          <path class="flow-path electron-flow sensor-electron divider-flow" marker-start="url(#electronArrow)" d="M155 88H390V119V181V211V229V278V312H155V228 M155 172V88"/>
-          <path class="flow-path electron-flow sensor-electron switched-flow" marker-start="url(#electronArrow)" d="M845 88V105V113V153V159V191V196H648V165 M648 165V263V312H155V228 M155 172V88"/>
-          <path class="flow-path electron-flow sensor-electron switched-flow" marker-start="url(#electronArrow)" d="M390 211H520H566H604V214 M648 263V312H155V228 M155 172V88"/>
+          <path class="flow-path voltage-flow sensor-flow divider-flow" marker-end="url(#flowArrow)" d="M155 88H390V119V181V211V229V278V312H155"/>
+          <path class="flow-path voltage-flow sensor-flow switched-flow" marker-end="url(#flowArrow)" d="M845 88V159V191V196H648V165 M648 165V263V312H155"/>
+          <path class="flow-path voltage-flow sensor-flow switched-flow" marker-end="url(#flowArrow)" d="M390 211H520H566H604V214 M648 263V312H155"/>
+          <path class="flow-path electron-flow sensor-electron divider-flow" marker-start="url(#electronArrow)" d="M155 88H390V119V181V211V229V278V312H155"/>
+          <path class="flow-path electron-flow sensor-electron switched-flow" marker-start="url(#electronArrow)" d="M845 88V159V191V196H648V165 M648 165V263V312H155"/>
+          <path class="flow-path electron-flow sensor-electron switched-flow" marker-start="url(#electronArrow)" d="M390 211H520H566H604V214 M648 263V312H155"/>
           <circle class="current-node" cx="520" cy="211" r="5"/><circle class="current-node" cx="648" cy="263" r="5"/>
         </svg>
         <div class="beam beam-one"></div><div class="beam beam-two"></div>
       </div>
       <div class="sensor-readouts"><div class="readout"><span class="readout-icon">◉</span><div><small>LDR RESISTANCE</small><strong id="resistanceValue">~ 191 kΩ</strong></div></div><div class="readout"><span class="readout-icon">⌁</span><div><small>BASE VOLTAGE</small><strong id="baseVoltage">~ 0.78 V</strong></div></div><div class="readout"><span class="readout-icon led-readout-icon">✦</span><div><small>TRANSISTOR</small><strong id="transistorState">SWITCHED ON</strong></div></div></div>
       <div class="card-bottom sensor-bottom"><div class="explain-item"><span class="step-icon">A</span><div><strong>Light hits the LDR</strong><span>Photons free charge carriers inside the sensor.</span></div></div><div class="explain-item"><span class="step-icon">B</span><div><strong>Resistance changes</strong><span>Brighter light means lower resistance; darkness means higher.</span></div></div><div class="explain-item"><span class="step-icon">C</span><div><strong>Transistor switches</strong><span>This divider is wired so the LED turns on in darkness.</span></div></div></div>
-      <div class="note"><span class="note-mark">i</span><span><strong>Why does darkness turn it on?</strong> The LDR is the lower leg of the voltage divider. In the dark its resistance rises, so the base voltage rises above the transistor's turn-on threshold (about 0.7 V).</span></div>
+      <div class="note"><span class="note-mark">i</span><span><strong>Why does darkness turn it on?</strong> The LDR is the lower leg of the voltage divider. In the dark its resistance rises, so the base voltage rises above the transistor's turn-on threshold (about 0.7 V). The simulation assumes 9 V across P–Q; the source drawing does not specify a supply voltage. The reference shows the LED without a limiter—add a series resistor in real hardware.</span></div>
     </section>
 
     <section class="concept-strip"><div class="concept-title"><span class="concept-spark">✳</span><div><span class="card-kicker">QUICK CONCEPT</span><h2>Two ways to describe the same flow</h2></div></div><div class="concept-copy"><p><strong>Conventional current</strong> moves from positive to negative — the historical direction used in circuit diagrams.</p><p><strong>Electron flow</strong> moves the other way: electrons travel from negative to positive. Switch the control above to compare.</p></div><div class="concept-foot"><span class="live-dot"></span> Voltage is potential difference, not something that flows. Cyan arrows show conventional-current direction; amber arrows show electron drift in the opposite direction.</div></section>
