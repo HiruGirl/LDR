@@ -1,10 +1,10 @@
 # Current Lab
 
-A small responsive, dependency-free interactive lesson based on the two circuits in the supplied reference image.
+A responsive interactive lesson based on the two circuits in the supplied reference image.
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve this directory with any static file server, for example:
+Open `index.html` in a browser, or serve this directory with any static file server:
 
 ```sh
 python3 -m http.server 4173
@@ -12,9 +12,8 @@ python3 -m http.server 4173
 
 ## Interactions
 
-- Switch between conventional-current and electron-flow animation.
-- Pause and resume the moving flow dashes.
-- Move the ambient-light slider to change the LDR resistance, base voltage, transistor state, and indicator LED.
-- The AC-to-DC circuit alternates its displayed half-cycle.
+- Toggle the cyan conventional-current arrows and amber electron-flow arrows independently; pause or resume both animations.
+- The AC-to-DC circuit shows the alternating bridge-diode pairs and the transformer windings.
+- Change ambient light and the adjustable R1 resistor to see the LDR divider voltage, transistor state, and LED response update.
 
-All values are illustrative, for learning only. The mains transformer circuit is a conceptual diagram, not a build guide. Do not experiment with mains voltage; use an isolated, appropriately rated low-voltage supply and qualified supervision for real hardware.
+Voltage is a potential difference, not a substance that flows; the cyan arrows show conventional-current direction. Values are illustrative. The transformer circuit is conceptual, not a construction guide. Never experiment with mains voltage.
