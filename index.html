@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08121f" />
+  <title>Current Lab — Explore two circuits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Current Lab home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.4 2 7 17h7l-1 13 12-17h-7l.4-11Z"/></svg></span><span>CURRENT<span class="brand-light">LAB</span></span></a>
+    <div class="header-right"><span class="live-dot"></span><span>INTERACTIVE LEARNING MODULE</span><span class="header-index">01 / 02</span></div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> ELECTRONICS, MADE VISIBLE</div>
+      <h1>Follow the <em>flow.</em></h1>
+      <p class="intro-copy">Two circuits. One little light sensor. Explore how electricity moves — and see what changes when the room goes dark.</p>
+      <div class="intro-meta"><span class="meta-icon">↘</span><span>Scroll to explore the circuits</span><span class="meta-rule"></span><span class="meta-mono">~ 4 MIN</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Simulation controls">
+      <div class="toolbar-left"><span class="control-label">FLOW DIRECTION</span>
+        <div class="segmented" role="group" aria-label="Choose current direction">
+          <button class="segment active" type="button" data-flow="conventional" aria-pressed="true">Conventional <span>+</span> → <span>−</span></button>
+          <button class="segment" type="button" data-flow="electron" aria-pressed="false">Electron <span>−</span> → <span>+</span></button>
+        </div>
+      </div>
+      <div class="toolbar-right"><span class="legend"><i class="legend-dot voltage"></i> conventional current</span><span class="legend"><i class="legend-dot electron"></i> electrons</span><button id="pauseButton" class="pause-button" type="button"><span class="pause-icon">Ⅱ</span><span>Pause flow</span></button></div>
+    </section>
+
+    <section class="circuit-card" id="power-supply" aria-labelledby="supply-title">
+      <div class="card-topline"><div class="card-number">01</div><div class="card-heading"><div class="card-kicker">POWER SUPPLY · AC TO DC</div><h2 id="supply-title">From wall power to steady current</h2><p>A transformer lowers the voltage. Four diodes turn AC into DC, then a capacitor smooths the pulses.</p></div><div class="status-pill"><span class="live-dot"></span> SIMULATING</div></div>
+      <div class="diagram-wrap supply-diagram">
+        <div class="diagram-label left-label">AC INPUT <span>230 V</span></div><div class="diagram-label right-label">RECTIFIED OUTPUT <span id="supplyState">SMOOTH DC</span></div>
+        <svg class="circuit-svg" viewBox="0 0 1000 340" role="img" aria-labelledby="supply-svg-title supply-svg-desc">
+          <title id="supply-svg-title">AC to DC power supply circuit</title><desc id="supply-svg-desc">A 230 volt AC source connects to a step-down transformer, a four-diode bridge rectifier, a smoothing capacitor and a DC output.</desc>
+          <defs><marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#57d9e8"/></marker><marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ffc66e"/></marker></defs>
+          <!-- source -->
+          <path class="wire" d="M70 128H128 M70 212H128 M70 128V212"/><circle class="terminal" cx="70" cy="128" r="4"/><circle class="terminal" cx="70" cy="212" r="4"/><circle class="source-circle" cx="98" cy="170" r="25"/><path class="source-wave" d="M85 171c4-13 9-13 13 0s9 13 13 0"/>
+          <text class="svg-label" x="98" y="260" text-anchor="middle">AC SOURCE</text><text class="svg-sub" x="98" y="279" text-anchor="middle">alternating direction</text>
+          <!-- transformer -->
+          <path class="wire" d="M128 128H190 M128 212H190 M328 128H370 M328 212H370"/>
+          <path class="coil" d="M207 127c-21 0-21 20 0 20s21 20 0 20  -21 20 0 20 21 20 0 25"/>
+          <path class="core" d="M250 115V225 M261 115V225"/>
+          <path class="coil secondary" d="M301 127c21 0 21 20 0 20s-21 20 0 20 21 20 0 20-21 20 0 25"/>
+          <text class="svg-label" x="256" y="260" text-anchor="middle">STEP-DOWN</text><text class="svg-sub" x="256" y="279" text-anchor="middle">transformer</text>
+          <!-- bridge rectifier -->
+          <path class="wire" d="M370 128H410 M370 212H410 M590 128H641 M590 212H641"/>
+          <path class="bridge-wire" d="M500 79V103 M500 237V261 M410 170H435 M565 170H590"/>
+          <path class="bridge-outline" d="M500 103 565 170 500 237 435 170Z"/>
+          <!-- diode symbols -->
+          <path class="diode" d="M475 114 491 130 475 146Z M493 112V148"/><path class="diode" d="M552 153 536 169 552 185Z M534 151V187"/>
+          <path class="diode" d="M525 226 509 210 525 194Z M507 192V228"/><path class="diode" d="M448 187 464 171 448 155Z M466 153V189"/>
+          <text class="svg-label" x="500" y="51" text-anchor="middle">BRIDGE RECTIFIER</text><text class="svg-sub" x="500" y="70" text-anchor="middle">four diodes steer both half-cycles</text>
+          <!-- output rails/capacitor/load -->
+          <path class="wire" d="M641 128H777V102H824 M641 212H777V238H824 M777 128V212"/>
+          <path class="capacitor" d="M762 157H792 M762 183H792"/><text class="svg-label" x="777" y="90" text-anchor="middle">+</text><text class="svg-label" x="777" y="265" text-anchor="middle">−</text>
+          <path class="load" d="M824 102V117l-9 9 18 13-18 13 18 13-18 13 18 13-9 9v38"/>
+          <path class="wire" d="M824 102H910V128 M824 238H910V212"/><circle class="terminal" cx="910" cy="128" r="4"/><circle class="terminal" cx="910" cy="212" r="4"/>
+          <text class="svg-label" x="854" y="174" text-anchor="middle">LOAD</text><text class="svg-label output-label" x="937" y="131">+</text><text class="svg-label output-label" x="937" y="217">−</text>
+          <text class="svg-label" x="777" y="298" text-anchor="middle">SMOOTHING CAPACITOR</text><text class="svg-sub" x="777" y="316" text-anchor="middle">stores charge between peaks</text>
+          <!-- Animated flow overlays -->
+          <path class="flow-path ac-flow" d="M70 128H128 M128 128H190 M328 128H370 M370 128H410 M410 128 435 145"/>
+          <path class="flow-path dc-flow" d="M565 170H590 M590 128H641H777V102H824 M824 102H910V128 M910 212H824V238H777H641H590 M410 212H370"/>
+          <path class="flow-path electron-flow" d="M910 128H824V102H777V128H641H590 M565 170H590 M910 212H824V238H777H641H590"/>
+        </svg>
+        <div class="phase-chip"><span class="phase-symbol">∿</span><span id="phaseText">Positive half-cycle</span><span class="phase-dot"></span></div>
+      </div>
+      <div class="card-bottom"><div class="explain-item"><span class="step-icon">01</span><div><strong>Lower</strong><span>The transformer reduces the mains voltage to a safer level.</span></div></div><div class="explain-item"><span class="step-icon">02</span><div><strong>Rectify</strong><span>The bridge flips the negative half-wave upward.</span></div></div><div class="explain-item"><span class="step-icon">03</span><div><strong>Smooth</strong><span>The capacitor fills the gaps for steadier DC.</span></div></div></div>
+      <div class="safety-note"><span>!</span><p><strong>Concept only:</strong> mains voltage is dangerous. This diagram is for learning, not a construction guide.</p></div>
+    </section>
+
+    <section class="circuit-card sensor-card" id="ldr-circuit" aria-labelledby="ldr-title">
+      <div class="card-topline"><div class="card-number">02</div><div class="card-heading"><div class="card-kicker">LIGHT SENSOR · LDR + TRANSISTOR</div><h2 id="ldr-title">A switch that wakes in the dark</h2><p>The LDR and resistor divide the voltage. Darkness raises the LDR's resistance, nudging the transistor on.</p></div><div id="sensorBadge" class="status-pill sensor-status"><span class="status-indicator"></span><span id="sensorStatus">LED ON · DARK</span></div></div>
+      <div class="sensor-controls"><div class="light-heading"><div><span class="control-label">AMBIENT LIGHT</span><strong id="lightMode">Dark</strong></div><span class="light-readout"><span id="lightPercent">18</span><small>%</small></span></div><div class="slider-row"><span class="sun-icon moon">☾</span><input id="lightSlider" type="range" min="0" max="100" value="18" aria-label="Ambient light level"/><span class="sun-icon">☼</span></div><div class="slider-caption"><span>DARK · HIGH RESISTANCE</span><span>BRIGHT · LOW RESISTANCE</span></div></div>
+      <div class="diagram-wrap ldr-diagram" id="ldrScene" data-mode="dark">
+        <div class="diagram-label left-label">LOW-VOLTAGE DC <span>9 V</span></div><div class="diagram-label right-label">OUTPUT <span id="outputState">LED ON</span></div>
+        <div class="scene-glow"></div>
+        <svg class="circuit-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="ldr-svg-title ldr-svg-desc">
+          <title id="ldr-svg-title">Dark-activated LDR transistor switch</title><desc id="ldr-svg-desc">A fixed resistor and a photoresistor form a voltage divider feeding the base of an NPN transistor. In darkness the LDR resistance is high, base voltage rises, and the transistor switches on an LED.</desc>
+          <defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#57d9e8"/></marker><marker id="electronArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ffc66e"/></marker></defs>
+          <!-- supply / rails -->
+          <path class="wire" d="M155 88H845 M155 312H845 M155 88V128 M155 312V272 M845 88V105"/>
+          <circle class="terminal" cx="155" cy="88" r="4"/><circle class="terminal" cx="155" cy="312" r="4"/><text class="svg-label rail-label" x="131" y="94">+</text><text class="svg-label rail-label" x="131" y="319">−</text>
+          <!-- divider resistor -->
+          <path class="wire" d="M390 88V119 M390 181V211 M390 211H520"/><path class="resistor" d="M390 119 377 127 403 139 377 151 403 163 377 175 390 181"/><text class="svg-label" x="430" y="152">R1</text><text class="svg-sub" x="430" y="171">fixed resistor</text>
+          <!-- LDR -->
+          <path class="wire" d="M390 211V229 M390 278V312"/><path class="ldr-resistor" d="M390 229 377 235 403 243 377 251 403 259 377 267 390 278"/><path class="sensor-light" d="M451 226 423 245 M455 239 427 258"/><path class="sensor-arrow" d="M448 222l7 4-1-8 M452 235l7 4-1-8"/><text class="svg-label" x="430" y="244">LDR</text><text class="svg-sub" x="430" y="264">photoresistor</text>
+          <!-- base wire and transistor -->
+          <path class="wire" d="M520 211H566"/><circle class="transistor-circle" cx="627" cy="214" r="50"/><path class="transistor-line" d="M604 185V243 M566 214H604 M604 194 648 165 M604 234 648 263"/>
+          <path class="transistor-line" d="M635 256 648 263 644 247"/>
+          <path class="wire" d="M648 263V312"/><text class="svg-label" x="627" y="292" text-anchor="middle">NPN</text><text class="svg-sub" x="627" y="309" text-anchor="middle">transistor switch</text><text class="pin-label" x="574" y="202">B</text><text class="pin-label" x="658" y="164">C</text><text class="pin-label" x="658" y="277">E</text>
+          <!-- LED + resistor in collector path -->
+          <path class="wire" d="M845 105V113 M845 153V159 M845 191V196H648V165"/><path class="resistor" d="M845 113 833 120 857 129 833 138 857 147 845 153"/><text class="svg-label" x="874" y="138">R2</text>
+          <path class="led-triangle" d="M829 159H861L845 184Z"/><path class="led-bar" d="M828 190H862"/><path class="wire" d="M845 184V190 M845 190V191"/>
+          <path class="light-ray" d="M864 163 880 151 M866 175 885 174"/><path class="light-ray" d="M860 155 870 140"/>
+          <text class="svg-label" x="899" y="181">LED</text><text class="svg-sub" x="899" y="200">indicator</text>
+          <!-- animated direction paths -->
+          <path class="flow-path sensor-flow" d="M155 88H390V119 M390 181V211H520H566 M845 88V113V153V159V191V196H648V165 M648 165V263V312H155V88 M390 312V278"/>
+          <path class="flow-path electron-flow sensor-electron" d="M155 312H648V263V165H845V196V191V159V153V113V88 M390 312V278 M390 229V211H520H566"/>
+          <circle class="current-node" cx="520" cy="211" r="5"/><circle class="current-node" cx="648" cy="263" r="5"/>
+        </svg>
+        <div class="beam beam-one"></div><div class="beam beam-two"></div>
+      </div>
+      <div class="sensor-readouts"><div class="readout"><span class="readout-icon">◉</span><div><small>LDR RESISTANCE</small><strong id="resistanceValue">~ 82 kΩ</strong></div></div><div class="readout"><span class="readout-icon">⌁</span><div><small>BASE VOLTAGE</small><strong id="baseVoltage">~ 0.78 V</strong></div></div><div class="readout"><span class="readout-icon led-readout-icon">✦</span><div><small>TRANSISTOR</small><strong id="transistorState">SWITCHED ON</strong></div></div></div>
+      <div class="card-bottom sensor-bottom"><div class="explain-item"><span class="step-icon">A</span><div><strong>Light hits the LDR</strong><span>Photons free charge carriers inside the sensor.</span></div></div><div class="explain-item"><span class="step-icon">B</span><div><strong>Resistance changes</strong><span>Brighter light means lower resistance; darkness means higher.</span></div></div><div class="explain-item"><span class="step-icon">C</span><div><strong>Transistor switches</strong><span>This divider is wired so the LED turns on in darkness.</span></div></div></div>
+      <div class="note"><span class="note-mark">i</span><span><strong>Why does darkness turn it on?</strong> The LDR is the lower leg of the voltage divider. In the dark its resistance rises, so the base voltage rises above the transistor's turn-on threshold (about 0.7 V).</span></div>
+    </section>
+
+    <section class="concept-strip"><div class="concept-title"><span class="concept-spark">✳</span><div><span class="card-kicker">QUICK CONCEPT</span><h2>Two ways to describe the same flow</h2></div></div><div class="concept-copy"><p><strong>Conventional current</strong> moves from positive to negative — the historical direction used in circuit diagrams.</p><p><strong>Electron flow</strong> moves the other way: electrons travel from negative to positive. Switch the control above to compare.</p></div><div class="concept-foot"><span class="live-dot"></span> Voltage is the electrical push; current is moving charge. Watch the dashes show current direction.</div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.4 2 7 17h7l-1 13 12-17h-7l.4-11Z"/></svg></span><span>CURRENT<span class="brand-light">LAB</span></span></a><span>LEARN BY FOLLOWING THE FLOW.</span><span class="footer-year">A LITTLE CIRCUIT EXPLORER · 2026</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
